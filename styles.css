@@ -65,8 +65,8 @@ a{color:var(--link)}
 /* Przełącznik wersji, tylko na czas wyboru */
 #wybor{position:fixed;z-index:8;left:50%;bottom:16px;transform:translateX(-50%);display:flex;padding:5px;border-radius:16px;background:#fff;color:#1c1c28;box-shadow:0 6px 28px rgba(20,20,45,.28)}
 #wybor button{min-height:44px;padding:8px 18px;border:0;border-radius:11px;background:none;color:inherit;font:inherit;font-size:16px;font-weight:650;cursor:pointer;white-space:nowrap}
-#wybor button:hover{background:#eee}
-#wybor [aria-pressed=true]{background:var(--deep);color:#fff}
+#wybor button:not([aria-pressed=true]):hover{background:#eee}
+#wybor button[aria-pressed=true]{background:var(--deep);color:#fff}
 @media(max-width:480px){#wybor button{padding:8px 12px;font-size:15px}}
 @media(max-width:560px){.top nav{gap:0 18px}.top nav a{font-size:16px}}
 
