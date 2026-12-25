@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PediaOS</title>
+<meta name="claude:search" content="Strona internetowa PediaOS, platformy łączącej rodziców, pediatrów, aplikacje i systemy medyczne. Na górze oddychająca, świetlista kula łączy rodzica, lekarza, aplikacje i wiedzę. Pokazuje interaktywny przykład jednej choroby widzianej z domu i z gabinetu, opisuje korzyści, wiedzę kliniczną, integracje i odpowiada na pytania. Żółto-kobaltowy landing page, strona produktu.">
+<meta name="description" content="PediaOS łączy rodziców, pediatrów, aplikacje i systemy medyczne w jednym ekosystemie opieki nad dzieckiem. Projekt w budowie.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Ccircle cx='12' cy='17' r='11' fill='%23ffd45c'/%3E%3Ccircle cx='22' cy='17' r='11' fill='%232148c7' fill-opacity='.9'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#tresc">Przejdź do treści</a>
+
+<header class="hero">
+ <div class="stage">
+  <div class="wrap">
+    <div class="top">
+      <a class="logo" href="#tresc"><svg width="38" height="24" viewBox="0 0 38 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="#14284b" stroke-width="3"/><circle cx="26" cy="12" r="12" fill="#2148c7"/></svg>PediaOS</a>
+      <nav aria-label="Główne"><a href="#jak-dziala">Jak działa</a><a href="#dla-kogo">Dla kogo</a><a href="#wiedza">Wiedza</a><a href="#polaczenia">Połączenia</a><a href="#pytania">Pytania</a></nav>
+    </div>
+    <div class="intro" id="tresc">
+      <h1><span>Dziecko choruje w&nbsp;domu.</span> <span>Lekarz widzi je przez kwadrans.</span></h1>
+      <p class="lead">PediaOS łączy te dwa miejsca. Rodzice, pediatrzy, aplikacje i systemy medyczne pracują na tych samych danych, a lekarz ma pod ręką aktualne wytyczne.</p>
+      <a class="btn" href="#jak-dziala">Zobacz to na przykładzie</a>
+    </div>
+    <div id="orb">
+      <canvas width="600" height="600" aria-hidden="true"></canvas>
+      <svg viewBox="0 0 100 100" aria-hidden="true"></svg>
+      <ul aria-label="Kogo i co łączy PediaOS">
+        <li><b>Rodzic</b> wie, co dzieje się w domu</li>
+        <li><b>Lekarz</b> bada i decyduje</li>
+        <li><b>Aplikacje</b> przesyłają pomiary</li>
+        <li><b>Wiedza</b> aktualne wytyczne</li>
+      </ul>
+    </div>
+    <button type="button" id="pauza" hidden>Zatrzymaj animację</button>
+  </div>
+ </div>
+</header>
+
+<main>
+<section class="band" id="jak-dziala">
+  <div class="wrap">
+    <h2>Jedna choroba, cztery momenty</h2>
+    <p class="lead">Wybierz moment i porównaj, co w tej samej chwili widzi mama Zosi, a co jej pediatra.</p>
+    <div class="steps" role="tablist" aria-label="Momenty choroby">
+      <button type="button" role="tab" id="m1" aria-controls="duo"><b>Pierwszy pomiar</b><span>wtorek, 18:00</span></button>
+      <button type="button" role="tab" id="m2" aria-controls="duo"><b>Decyzja o wizycie</b><span>środa, 9:45</span></button>
+      <button type="button" role="tab" id="m3" aria-controls="duo"><b>Wizyta</b><span>środa, 12:20</span></button>
+      <button type="button" role="tab" id="m4" aria-controls="duo"><b>Powrót do domu</b><span>środa, 12:41</span></button>
+    </div>
+    <div class="duo" id="duo" role="tabpanel">
+      <div class="side home"><p>W domu, telefon mamy</p><div class="scr" id="home"></div></div>
+      <div class="side clinic"><p>W gabinecie, ekran lekarza</p><div class="scr" id="clinic"></div></div>
+    </div>
+    <p class="note">Osoby i dane w przykładzie są zmyślone. Ekrany pokazują projekt, a nie gotową aplikację.</p>
+  </div>
+</section>
+
+<section class="band" id="dla-kogo" style="padding-top:0">
+  <div class="wrap">
+    <h2>Co zmieni się dla każdej ze stron</h2>
+    <div class="who">
+      <article><h3>Rodzice</h3><ul><li>Pomiary, objawy i leki zapisują w jednym miejscu, także w środku nocy.</li><li>Dowiadują się, czy wystarczy obserwować dziecko, czy trzeba jechać do lekarza.</li><li>Po wizycie mają plan na piśmie i wiedzą, kiedy wrócić wcześniej.</li></ul></article>
+      <article><h3>Pediatrzy</h3><ul><li>Przed wejściem dziecka widzą krótkie podsumowanie tego, co działo się w domu.</li><li>Zalecenia dostają razem ze źródłem i danymi, z których wynikają.</li><li>Po wizycie widzą, czy dziecko zdrowieje, bez dodatkowych telefonów.</li></ul></article>
+      <article><h3>Przychodnie</h3><ul><li>Łączą dane od rodziców z dokumentacją, którą już prowadzą.</li><li>Pilnują bilansów, szczepień i kontroli w jednym widoku.</li><li>Decydują, kto w zespole ma dostęp do jakich danych.</li></ul></article>
+      <article><h3>Twórcy aplikacji</h3><ul><li>Podłączają się raz, zamiast osobno do każdej przychodni.</li><li>Korzystają z danych tylko za zgodą rodzica.</li><li>Budują na wspólnej warstwie wiedzy pediatrycznej.</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<section class="band know" id="wiedza">
+  <div class="wrap">
+    <div>
+      <h2>Każda podpowiedź pokazuje, skąd się wzięła</h2>
+      <p class="lead">Sztuczna inteligencja porządkuje dane dziecka i zestawia je z wytycznymi opartymi na dowodach naukowych. Lekarz widzi zalecenie, jego źródło i powód, a potem decyduje sam.</p>
+      <p class="lead">Gdy źródła się różnią albo brakuje danych, PediaOS mówi o tym wprost.</p>
+    </div>
+    <div>
+      <dl class="tip">
+        <div class="main"><dt>Podpowiedź</dt><dd>Możliwa obserwacja bez antybiotyku, z kontrolą po 48–72 godzinach</dd></div>
+        <div><dt>Dlaczego</dt><dd>Zosia ma ponad 2 lata, gorączka nie przekroczyła 39 °C, a z ucha nic nie wycieka.</dd></div>
+        <div class="warn"><dt>Do sprawdzenia</dt><dd>Jak silny jest ból i od kiedy trwa. Mama tego nie podała.</dd></div>
+        <div><dt>Źródło</dt><dd><a href="https://doi.org/10.1542/peds.2012-3488">Wytyczne Amerykańskiej Akademii Pediatrii, ostre zapalenie ucha środkowego, 2013</a></dd></div>
+        <div class="you"><dt>Decyzja</dt><dd>Należy do lekarza, po rozmowie z rodzicem.</dd></div>
+      </dl>
+      <p class="note">Przykład działania podpowiedzi, a nie porada medyczna.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="polaczenia">
+  <div class="wrap">
+    <h2>Dane płyną w obie strony</h2>
+    <p class="lead">PediaOS nie zastępuje systemów, które już działają. Ma je łączyć. Oto połączenia, które planujemy.</p>
+    <table>
+      <thead><tr><th scope="col">Skąd</th><th scope="col">Co trafia do PediaOS</th><th scope="col">Co wraca</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Aplikacje dla rodziców</th><td data-l="Do PediaOS">pomiary, objawy, podane leki, zdjęcia</td><td data-l="Wraca">plan po wizycie i przypomnienia</td></tr>
+        <tr><th scope="row">Termometry, glukometry i inne urządzenia</th><td data-l="Do PediaOS">odczyty z datą i godziną</td><td data-l="Wraca">odczyty opisane na tle wieku i masy dziecka</td></tr>
+        <tr><th scope="row">System gabinetowy</th><td data-l="Do PediaOS">rozpoznania, wizyty, szczepienia</td><td data-l="Wraca">podsumowanie z domu do karty pacjenta</td></tr>
+        <tr><th scope="row">Laboratoria</th><td data-l="Do PediaOS">wyniki badań</td><td data-l="Wraca">informacja, że lekarz widział wynik</td></tr>
+        <tr><th scope="row">Internetowe Konto Pacjenta</th><td data-l="Do PediaOS">e-recepty i e-skierowania dziecka</td><td data-l="Wraca">nic, tylko odczyt</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="band ask" id="pytania">
+  <div class="wrap">
+    <div><h2>Pytania, które warto zadać</h2><p class="lead">PediaOS jest w budowie. Dlatego odpowiadamy także na to, czego jeszcze nie ma.</p></div>
+    <div>
+      <details open><summary>Czy mogę już korzystać z PediaOS?</summary><p>Jeszcze nie. Mamy szkice pierwszych ekranów dla rodziców i lekarzy. Zanim ktokolwiek z nich skorzysta, treści medyczne musi sprawdzić pediatra.</p></details>
+      <details><summary>Czy PediaOS stawia diagnozy?</summary><p>Nie. Rodzicowi podpowiada, jak pilnie potrzebny jest kontakt z lekarzem. Lekarzowi pokazuje dane i zalecenia ze źródłem. Rozpoznanie i leczenie to zawsze decyzja lekarza.</p></details>
+      <details><summary>Kto widzi dane mojego dziecka?</summary><p>Projektujemy PediaOS tak, żeby rodzic sam decydował, co i komu udostępnia. Wpis z domu trafia do gabinetu dopiero wtedy, gdy rodzic go udostępni.</p></details>
+      <details><summary>Skąd pochodzi wiedza medyczna?</summary><p>Z aktualnych wytycznych i publikacji opartych na dowodach naukowych. Przy każdej podpowiedzi ma być widoczne źródło i rok wydania.</p></details>
+      <details><summary>Czy trzeba zmienić system w przychodni?</summary><p>Nie takie jest założenie. PediaOS ma działać obok obecnego systemu gabinetowego i wymieniać z nim dane.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#tresc"><svg width="38" height="24" viewBox="0 0 38 24" aria-hidden="true"><circle cx="26" cy="12" r="12" fill="#2148c7"/><circle cx="12" cy="12" r="12" fill="#ffd45c"/></svg>PediaOS</a>
+    <div><p>Jeden ekosystem dla opieki nad dzieckiem.</p><p>Ta strona opisuje projekt w budowie i nie zastępuje porady lekarza. Gdy życie dziecka jest zagrożone, dzwoń pod 112.</p></div>
+  </div>
+</footer>
+<script src="orb.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
