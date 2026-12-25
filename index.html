@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PediaOS</title>
-<meta name="claude:search" content="Strona internetowa PediaOS, platformy łączącej rodziców, pediatrów, aplikacje i systemy medyczne. Na górze oddychająca, świetlista kula łączy rodzica, lekarza, aplikacje i wiedzę. Pokazuje interaktywny przykład jednej choroby widzianej z domu i z gabinetu, opisuje korzyści, wiedzę kliniczną, integracje i odpowiada na pytania. Żółto-kobaltowy landing page, strona produktu.">
+<meta name="claude:search" content="Strona internetowa PediaOS, platformy łączącej rodziców, pediatrów, aplikacje i systemy medyczne. Na dole ekranu przełącza się trzy wersje kolorów i animacji: Świt, Światy i Dorastanie. Pokazuje interaktywny przykład jednej choroby widzianej z domu i z gabinetu, korzyści, wiedzę kliniczną, integracje i pytania. Landing page, strona produktu.">
 <meta name="description" content="PediaOS łączy rodziców, pediatrów, aplikacje i systemy medyczne w jednym ekosystemie opieki nad dzieckiem. Projekt w budowie.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Ccircle cx='12' cy='17' r='11' fill='%23ffd45c'/%3E%3Ccircle cx='22' cy='17' r='11' fill='%232148c7' fill-opacity='.9'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Ccircle cx='12' cy='17' r='11' fill='%23ffb9a6'/%3E%3Ccircle cx='22' cy='17' r='11' fill='%233a2a6d' fill-opacity='.9'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -16,7 +16,7 @@
  <div class="stage">
   <div class="wrap">
     <div class="top">
-      <a class="logo" href="#tresc"><svg width="38" height="24" viewBox="0 0 38 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="#14284b" stroke-width="3"/><circle cx="26" cy="12" r="12" fill="#2148c7"/></svg>PediaOS</a>
+      <a class="logo" href="#tresc"><svg width="38" height="24" viewBox="0 0 38 24" aria-hidden="true"><circle class="o" cx="12" cy="12" r="10.5"/><circle cx="26" cy="12" r="12"/></svg>PediaOS</a>
       <nav aria-label="Główne"><a href="#jak-dziala">Jak działa</a><a href="#dla-kogo">Dla kogo</a><a href="#wiedza">Wiedza</a><a href="#polaczenia">Połączenia</a><a href="#pytania">Pytania</a></nav>
     </div>
     <div class="intro" id="tresc">
@@ -24,9 +24,9 @@
       <p class="lead">PediaOS łączy te dwa miejsca. Rodzice, pediatrzy, aplikacje i systemy medyczne pracują na tych samych danych, a lekarz ma pod ręką aktualne wytyczne.</p>
       <a class="btn" href="#jak-dziala">Zobacz to na przykładzie</a>
     </div>
-    <div id="orb">
-      <canvas width="600" height="600" aria-hidden="true"></canvas>
-      <svg viewBox="0 0 100 100" aria-hidden="true"></svg>
+    <button type="button" id="pauza" hidden>Zatrzymaj animację</button>
+  </div>
+    <div id="podpisy">
       <ul aria-label="Kogo i co łączy PediaOS">
         <li><b>Rodzic</b> wie, co dzieje się w domu</li>
         <li><b>Lekarz</b> bada i decyduje</li>
@@ -34,8 +34,6 @@
         <li><b>Wiedza</b> aktualne wytyczne</li>
       </ul>
     </div>
-    <button type="button" id="pauza" hidden>Zatrzymaj animację</button>
-  </div>
  </div>
 </header>
 
@@ -123,11 +121,12 @@
 
 <footer>
   <div class="wrap">
-    <a class="logo" href="#tresc"><svg width="38" height="24" viewBox="0 0 38 24" aria-hidden="true"><circle cx="26" cy="12" r="12" fill="#2148c7"/><circle cx="12" cy="12" r="12" fill="#ffd45c"/></svg>PediaOS</a>
+    <a class="logo" href="#tresc"><svg width="38" height="24" viewBox="0 0 38 24" aria-hidden="true"><circle class="o" cx="12" cy="12" r="10.5"/><circle cx="26" cy="12" r="12"/></svg>PediaOS</a>
     <div><p>Jeden ekosystem dla opieki nad dzieckiem.</p><p>Ta strona opisuje projekt w budowie i nie zastępuje porady lekarza. Gdy życie dziecka jest zagrożone, dzwoń pod 112.</p></div>
   </div>
 </footer>
-<script src="orb.js"></script>
+<div id="wybor" role="group" aria-label="Wersja wyglądu"><button type="button" value="swit">Świt</button><button type="button" value="swiaty">Światy</button><button type="button" value="dorastanie">Dorastanie</button></div>
+<script src="scenes.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

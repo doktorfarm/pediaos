@@ -9,9 +9,9 @@
     const seen = temps.slice(0, n), last = seen[n - 1];
     const label = `Temperatura, liczba pomiarów: ${n}. Ostatni pomiar ${String(last[1]).replace('.', ',')} °C.`;
     return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">
-      ${[37, 38, 39].map(c => `<path d="M0 ${y(c)}H${w - 44}" stroke="${c === 38 ? '#c7215d' : '#c9d6e8'}" ${c === 38 ? 'stroke-dasharray="4 5"' : ''}/><text x="${w}" y="${y(c) + 5}" text-anchor="end">${c} °C</text>`).join('')}
-      <path d="M${seen.map(p => x(p[0]).toFixed(1) + ' ' + y(p[1]).toFixed(1)).join('L')}" fill="none" stroke="#c7215d" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
-      ${seen.map((p, i) => `<circle cx="${x(p[0]).toFixed(1)}" cy="${y(p[1]).toFixed(1)}" r="${i === n - 1 ? 7 : 4.5}" fill="${i === n - 1 ? '#c7215d' : '#fff'}" stroke="#c7215d" stroke-width="2.5"/>`).join('')}
+      ${[37, 38, 39].map(c => `<path d="M0 ${y(c)}H${w - 44}" stroke="${c === 38 ? 'var(--hot)' : 'var(--rule)'}" ${c === 38 ? 'stroke-dasharray="4 5"' : ''}/><text x="${w}" y="${y(c) + 5}" text-anchor="end">${c} °C</text>`).join('')}
+      <path d="M${seen.map(p => x(p[0]).toFixed(1) + ' ' + y(p[1]).toFixed(1)).join('L')}" fill="none" stroke="var(--hot)" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+      ${seen.map((p, i) => `<circle cx="${x(p[0]).toFixed(1)}" cy="${y(p[1]).toFixed(1)}" r="${i === n - 1 ? 7 : 4.5}" fill="${i === n - 1 ? 'var(--hot)' : '#fff'}" stroke="var(--hot)" stroke-width="2.5"/>`).join('')}
       ${[[0, '18:00'], [6, '0:00'], [12, '6:00'], [18.3, '12:20']].map(([t, s], i) => `<text x="${i ? x(t) : 0}" y="${h - 6}" text-anchor="${i ? 'middle' : 'start'}">${s}</text>`).join('')}
     </svg>`;
   };

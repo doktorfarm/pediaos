@@ -5,8 +5,8 @@ Strona internetowa projektu PediaOS: platformy łączącej rodziców, pediatrów
 Strona jest statyczna i nie wymaga budowania. Aby ją zobaczyć, otwórz `index.html` w przeglądarce.
 
 - `index.html`: treść
-- `styles.css`: wygląd (żółty oznacza dom, kobaltowy gabinet, malinowy gorączkę)
-- `orb.js`: animacja na górze strony (WebGL, z nieruchomą wersją przy ograniczonym ruchu)
+- `styles.css`: wygląd i trzy zestawy kolorów do wyboru
+- `scenes.js`: trzy animacje pierwszego ekranu i przełącznik (Świt, Światy, Dorastanie)
 - `app.js`: przykład choroby w czterech momentach
 - `fonts/`: Atkinson Hyperlegible Next, licencja OFL
 
