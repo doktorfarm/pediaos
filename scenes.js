@@ -26,7 +26,7 @@
     return { gl, u, data };
   };
 
-  /* Cztery światy: cząstki czterech kul łączą się w jedną i rozchodzą z powrotem. */
+  /* Światy: cząstki trzech kul łączą się w jedną i rozchodzą z powrotem. */
   const worlds = canvas => {
     const g = glProgram(canvas, `attribute vec4 pos;attribute vec2 info;
 uniform vec2 size,mid;uniform float r,t,m,d;varying vec4 col;
@@ -34,12 +34,12 @@ float wave(vec3 p){return sin(p.x*2.1+t*.5+sin(p.y*1.7-t*.3)*1.4)*cos(p.z*1.9-t*
 void main(){
  float k=info.x,core=info.y,late=pos.w;
  float mm=smoothstep(0.,1.,clamp(m*1.5-late*.5,0.,1.));
- vec2 side=vec2(mod(k,2.)*2.-1.,1.-floor(k/2.)*2.);
- float spin=t*.13*mix(1.,side.x*1.6,mm);
+ vec2 side=k<.5?vec2(-1.,1.):k<1.5?vec2(1.,1.):vec2(0.,-1.);
+ float spin=t*.13*mix(1.,k<.5?-1.6:1.6,mm);
  vec3 p=pos.xyz;p.xz=mat2(cos(spin),-sin(spin),sin(spin),cos(spin))*p.xz;
  float w=wave(p*1.25);
  p*=core>.5?1.+.12*sin(t*1.1):1.+.085*w+.02*sin(t*.8);
- vec3 q=mix(p,p*.36+vec3(side*vec2(.66,.58),0.),mm);
+ vec3 q=mix(p,p*.4+vec3(side*vec2(.66,.58),0.),mm);
  float mid_=mm*(1.-mm)*4.;
  q+=mid_*.28*vec3(sin(late*40.+t),cos(late*57.),sin(late*23.));
  vec2 px=mid+vec2(q.x,q.y)*r*(1.+q.z*.12);
@@ -47,7 +47,7 @@ void main(){
  float z=clamp(p.z*.5+.5,0.,1.);
  gl_PointSize=d*mix(mix(1.15,2.35,z),core>.5?2.2:1.35,core>.5?1.:mm*.6);
  vec3 plum=vec3(.18,.13,.36),rose=vec3(.86,.24,.27),peach=vec3(1.,.55,.42),lilac=vec3(.55,.47,.80);
- vec3 own=k<.5?vec3(.80,.24,.30):k<1.5?vec3(.24,.16,.50):k<2.5?vec3(.85,.42,.20):vec3(.10,.42,.50);
+ vec3 own=k<.5?vec3(.80,.24,.30):k<1.5?vec3(.24,.16,.50):vec3(.10,.42,.50);
  vec3 c=mix(lilac,plum,z);c=mix(c,rose,smoothstep(.1,.85,w)*.8);
  c=mix(c,mix(own,vec3(1.),.35*(1.-z)),mm*.9);
  if(core>.5)c=mix(mix(rose,peach,late),mix(own,vec3(1.),late*.3),mm);
@@ -74,12 +74,12 @@ void main(){float a=col.a*smoothstep(.5,.28,length(gl_PointCoord-.5));gl_FragCol
         const v = flow(p);
         if (!v) break;
         p = norm(p.map((x, j) => x + v[j] * .0115));
-        pos.push(p[0] * shell, p[1] * shell, p[2] * shell, Math.min(1, late * .8 + rnd() * .2)); info.push(s % 4, 0);
+        pos.push(p[0] * shell, p[1] * shell, p[2] * shell, Math.min(1, late * .8 + rnd() * .2)); info.push(s % 3, 0);
       }
     }
     for (let i = 0; i < 2600; i++) {
       const v = norm([gauss(), gauss(), gauss()].map(x => x || .1)), q = .24 * Math.pow(rnd(), .7);
-      pos.push(v[0] * q, v[1] * q, v[2] * q, rnd()); info.push(i % 4, 1);
+      pos.push(v[0] * q, v[1] * q, v[2] * q, rnd()); info.push(i % 3, 1);
     }
     g.data('pos', 4, pos); g.data('info', 2, info);
     g.gl.enable(g.gl.BLEND); g.gl.blendFunc(g.gl.ONE, g.gl.ONE_MINUS_SRC_ALPHA);
@@ -92,8 +92,8 @@ void main(){float a=col.a*smoothstep(.5,.28,length(gl_PointCoord-.5));gl_FragCol
       gl.drawArrays(gl.POINTS, 0, pos.length / 4);
       labels.forEach((l, i) => {
         l.style.opacity = ease(m * 3 - 2);
-        l.style.left = v.x + (i % 2 * 2 - 1) * .66 * .86 * v.r + 'px';
-        l.style.top = v.y + ((i > 1 ? 1 : -1) * .58 * .86 + .36) * v.r + 'px';
+        l.style.left = v.x + [-1, 1, 0][i] * .66 * .86 * v.r + 'px';
+        l.style.top = v.y + ((i > 1 ? 1 : -1) * .58 * .86 + .39) * v.r + 'px';
       });
     };
   };

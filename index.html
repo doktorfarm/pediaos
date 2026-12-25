@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PediaOS</title>
-<meta name="claude:search" content="Strona internetowa PediaOS, platformy łączącej rodziców, pediatrów, aplikacje i systemy medyczne. Na górze cztery kule z cząstek, rodzic, lekarz, aplikacje i wiedza, łączą się w jedną. Kolory: biel, śliwka i koral. Pokazuje interaktywny przykład jednej choroby widzianej z domu i z gabinetu, korzyści, wiedzę kliniczną, integracje, etapy startupu i pytania. Landing page, strona produktu.">
-<meta name="description" content="PediaOS łączy rodziców, pediatrów, aplikacje i systemy medyczne w jednym ekosystemie opieki nad dzieckiem. Projekt w budowie.">
+<meta name="claude:search" content="Strona internetowa PediaOS, platformy skupiającej systemy, które ułatwiają rodzicom życie z konkretnymi chorobami dziecka. Przedstawia GlukoCare (cukrzyca) i GenCode (choroby genetyczne), wspólne zasady, etapy startupu i pytania rodziców. Na górze kule z cząstek łączą się w jedną. Landing page w bieli, śliwce i koralu.">
+<meta name="description" content="PediaOS skupia w jednym miejscu systemy, które ułatwiają rodzicom życie z chorobą dziecka: GlukoCare (cukrzyca) i GenCode (choroby genetyczne). Projekt w budowie.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Ccircle cx='12' cy='17' r='11' fill='%23ffb9a6'/%3E%3Ccircle cx='22' cy='17' r='11' fill='%233a2a6d' fill-opacity='.9'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -17,89 +17,113 @@
   <div class="wrap">
     <div class="top">
       <a class="logo" href="#tresc"><svg width="38" height="24" viewBox="0 0 38 24" aria-hidden="true"><circle class="o" cx="12" cy="12" r="10.5"/><circle cx="26" cy="12" r="12"/></svg>PediaOS</a>
-      <nav aria-label="Główne"><a href="#jak-dziala">Jak działa</a><a href="#dla-kogo">Dla kogo</a><a href="#wiedza">Wiedza</a><a href="#polaczenia">Połączenia</a><a href="#startup">Startup</a><a href="#pytania">Pytania</a></nav>
+      <nav aria-label="Główne"><a href="#systemy">GlukoCare</a><a href="#gencode">GenCode</a><a href="#platforma">Platforma</a><a href="#startup">Startup</a><a href="#pytania">Pytania</a></nav>
     </div>
     <div class="intro" id="tresc">
-      <h1><span>Dziecko choruje w&nbsp;domu.</span> <span>Lekarz widzi je przez kwadrans.</span></h1>
-      <p class="lead">PediaOS to startup, który łączy te dwa miejsca. Budujemy system, w którym rodzice, pediatrzy i aplikacje pracują na tych samych danych, a lekarz ma pod ręką aktualne wytyczne.</p>
-      <a class="btn" href="#jak-dziala">Zobacz to na przykładzie</a>
+      <h1>Życie z chorobą dziecka może być prostsze</h1>
+      <p class="lead">PediaOS to platforma, która skupia systemy stworzone dla konkretnych chorób. Każdy z nich odciąża rodziców w czymś innym, a wszystkie mają być w jednym miejscu.</p>
+      <a class="btn" href="#systemy">Poznaj systemy</a>
     </div>
     <button type="button" id="pauza" hidden>Zatrzymaj animację</button>
   </div>
     <div id="podpisy">
-      <ul aria-label="Kogo i co łączy PediaOS">
-        <li><b>Rodzic</b> wie, co dzieje się w domu</li>
-        <li><b>Lekarz</b> bada i decyduje</li>
-        <li><b>Aplikacje</b> przesyłają pomiary</li>
-        <li><b>Wiedza</b> aktualne wytyczne</li>
+      <ul aria-label="Systemy w PediaOS">
+        <li><b>GlukoCare</b> cukrzyca</li>
+        <li><b>GenCode</b> choroby genetyczne</li>
+        <li><b>Kolejne systemy</b> dla następnych chorób</li>
       </ul>
     </div>
  </div>
 </header>
 
 <main>
-<section class="band" id="jak-dziala">
+<section class="band sys gluko" id="systemy">
   <div class="wrap">
-    <h2>Jedna choroba, cztery momenty</h2>
-    <p class="lead">Wybierz moment i porównaj, co w tej samej chwili widzi mama Zosi, a co jej pediatra.</p>
-    <div class="steps" role="tablist" aria-label="Momenty choroby">
-      <button type="button" role="tab" id="m1" aria-controls="duo"><b>Pierwszy pomiar</b><span>wtorek, 18:00</span></button>
-      <button type="button" role="tab" id="m2" aria-controls="duo"><b>Decyzja o wizycie</b><span>środa, 9:45</span></button>
-      <button type="button" role="tab" id="m3" aria-controls="duo"><b>Wizyta</b><span>środa, 12:20</span></button>
-      <button type="button" role="tab" id="m4" aria-controls="duo"><b>Powrót do domu</b><span>środa, 12:41</span></button>
+    <div>
+      <p class="for">Cukrzyca</p>
+      <h2>GlukoCare pilnuje, żeby alarm zawsze miał opiekuna</h2>
+      <p class="lead">Gdy dziecku w szkole spada glikemia, rodzic nie musi sam obdzwaniać wszystkich dookoła. Alarm trafia do niego i do opiekuna w szkole, a jeśli nikt nie potwierdzi, przechodzi do następnej osoby.</p>
+      <ul>
+        <li>Odczyty z czujnika i trend widać na telefonie.</li>
+        <li>Zawsze wiadomo, kto teraz zajmuje się dzieckiem.</li>
+        <li>Szkoła, karetka, SOR i poradnia pracują na jednej sprawie, a każdy widzi tylko swoją część.</li>
+      </ul>
+      <p class="state">Prototyp na danych fikcyjnych. Nie podaje dawek i nie wzywa pomocy.</p>
+      <a class="btn" href="https://doktorfarm.github.io/GlukoCare/">Otwórz GlukoCare</a>
     </div>
-    <div class="duo" id="duo" role="tabpanel">
-      <div class="side home"><p>W domu, telefon mamy</p><div class="scr" id="home"></div></div>
-      <div class="side clinic"><p>W gabinecie, ekran lekarza</p><div class="scr" id="clinic"></div></div>
-    </div>
-    <p class="note">Osoby i dane w przykładzie są zmyślone. Ekrany pokazują projekt, a nie gotową aplikację.</p>
+    <figure>
+      <div class="card">
+        <p class="val"><b>58</b> mg/dl <span>i spada</span></p>
+        <svg viewBox="0 0 420 170" role="img" aria-label="Glikemia spada z około 150 do 58 mg/dl, poniżej granicy 70.">
+          <path d="M0 122H372" stroke="var(--hot)" stroke-dasharray="4 5"/><text x="420" y="127" text-anchor="end">70</text>
+          <path d="M0 26H372" stroke="var(--rule)"/><text x="420" y="31" text-anchor="end">180</text>
+          <path d="M6 58C40 34 66 30 98 36S158 60 192 58 250 72 286 96 334 124 358 133" fill="none" stroke="var(--clinic)" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="358" cy="133" r="13" fill="var(--hot)" opacity=".22"/><circle cx="358" cy="133" r="7" fill="var(--hot)"/>
+          <text x="0" y="164">3 godziny temu</text><text x="372" y="164" text-anchor="end">teraz</text>
+        </svg>
+        <dl>
+          <div><dt>10:21</dt><dd>Alarm u mamy i u opiekunki w szkole</dd></div>
+          <div class="on"><dt>10:22</dt><dd>Opiekunka potwierdza: jestem przy dziecku</dd></div>
+          <div><dt>10:22</dt><dd>Mama i poradnia widzą, kto pomaga</dd></div>
+        </dl>
+      </div>
+      <figcaption>Przykład na zmyślonych danych</figcaption>
+    </figure>
   </div>
 </section>
 
-<section class="band" id="dla-kogo" style="padding-top:0">
+<section class="band sys gen" id="gencode">
   <div class="wrap">
-    <h2>Co zmieni się dla każdej ze stron</h2>
+    <div>
+      <p class="for">Choroby genetyczne</p>
+      <h2>GenCode tłumaczy wynik badania DNA na zwykły język</h2>
+      <p class="lead">Wynik genetyczny to dla rodzica ciąg liter i cyfr. GenCode pomaga lekarzowi go zinterpretować, a rodzinie daje raport, który da się przeczytać przy kuchennym stole.</p>
+      <ul>
+        <li>Rodzic otwiera raport z linku od lekarza, bez zakładania konta.</li>
+        <li>Rodowód pokazuje, kogo jeszcze w rodzinie warto zbadać.</li>
+        <li>Karta do druku zbiera rozpoznanie, zalecenia i miejsca wsparcia.</li>
+      </ul>
+      <p class="state">Wersja testowa. Rozpoznanie stawia lekarz genetyk.</p>
+      <a class="btn" href="https://doktorfarm.github.io/gencode/">Otwórz GenCode</a>
+    </div>
+    <figure>
+      <div class="card">
+        <p class="code"><s>NF1 c.3525_3526del p.(Arg1176SerfsTer18)</s></p>
+        <h3>W jednej z dwóch kopii genu NF1 jest zmiana, która go wyłącza</h3>
+        <p>Ten gen działa jak hamulec wzrostu komórek. Zmiana najpewniej tłumaczy objawy dziecka.</p>
+        <svg viewBox="0 0 420 190" role="img" aria-label="Rodowód: rodzice do zbadania, dziecko ze zmianą w genie, rodzeństwo badane później, jeśli zmianę ma rodzic.">
+          <g fill="none" stroke="var(--deep)" stroke-width="2.5"><path d="M154 40H266M210 40V92M120 92H300M120 92V112M300 92V112"/><rect x="118" y="22" width="36" height="36" fill="#fff"/><circle cx="284" cy="40" r="18" fill="#fff"/><circle cx="120" cy="130" r="18" fill="var(--clinic)"/><rect x="282" y="112" width="36" height="36" fill="#fff"/></g>
+          <g text-anchor="middle"><text x="136" y="46">?</text><text x="284" y="46">?</text><text x="300" y="136">?</text><text x="120" y="172">dziecko</text><text x="300" y="172">brat, jeśli zmianę</text><text x="300" y="188">ma też rodzic</text></g>
+          <text x="104" y="46" text-anchor="end">tata: zbadać</text><text x="316" y="46">mama: zbadać</text>
+        </svg>
+      </div>
+      <figcaption>Przykład na podstawie przypadku pokazowego w GenCode</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band" id="platforma">
+  <div class="wrap">
+    <h2>Co dokłada do nich PediaOS</h2>
+    <p class="lead">Każda choroba wymaga czegoś innego, dlatego każda ma osobny system. PediaOS ma zadbać o to, co jest dla nich wspólne.</p>
     <div class="who">
-      <article><h3>Rodzice</h3><ul><li>Pomiary, objawy i leki zapisują w jednym miejscu, także w środku nocy.</li><li>Dowiadują się, czy wystarczy obserwować dziecko, czy trzeba jechać do lekarza.</li><li>Po wizycie mają plan na piśmie i wiedzą, kiedy wrócić wcześniej.</li></ul></article>
-      <article><h3>Pediatrzy</h3><ul><li>Przed wejściem dziecka widzą krótkie podsumowanie tego, co działo się w domu.</li><li>Zalecenia dostają razem ze źródłem i danymi, z których wynikają.</li><li>Po wizycie widzą, czy dziecko zdrowieje, bez dodatkowych telefonów.</li></ul></article>
-      <article><h3>Przychodnie</h3><ul><li>Łączą dane od rodziców z dokumentacją, którą już prowadzą.</li><li>Pilnują bilansów, szczepień i kontroli w jednym widoku.</li><li>Decydują, kto w zespole ma dostęp do jakich danych.</li></ul></article>
-      <article><h3>Twórcy aplikacji</h3><ul><li>Podłączają się raz, zamiast osobno do każdej przychodni.</li><li>Korzystają z danych tylko za zgodą rodzica.</li><li>Budują na wspólnej warstwie wiedzy pediatrycznej.</li></ul></article>
+      <article><h3>Rodzicom</h3><ul><li>Jedno miejsce, w którym znajdą system dla choroby swojego dziecka.</li><li>Jeden profil dziecka, także gdy chorób jest więcej niż jedna.</li><li>Jedną decyzję o tym, komu i co udostępniają.</li></ul></article>
+      <article><h3>Lekarzom</h3><ul><li>Informacje z domu w podobnym układzie, niezależnie od choroby.</li><li>Systemy, które można pokazać rodzinie już przy rozpoznaniu.</li><li>Źródła i ograniczenia opisane w każdym systemie tak samo.</li></ul></article>
+      <article><h3>Twórcom systemów</h3><ul><li>Gotowe podstawy, takie jak profil dziecka i zgody.</li><li>Wspólne zasady bezpieczeństwa i prostego języka.</li><li>Drogę do rodzin, którym ich system naprawdę jest potrzebny.</li></ul></article>
     </div>
+    <p class="note">To plan. Dziś GlukoCare i GenCode działają osobno.</p>
   </div>
 </section>
 
-<section class="band know" id="wiedza">
+<section class="band know" id="zasady">
   <div class="wrap">
-    <div>
-      <h2>Każda podpowiedź pokazuje, skąd się wzięła</h2>
-      <p class="lead">Sztuczna inteligencja porządkuje dane dziecka i zestawia je z wytycznymi opartymi na dowodach naukowych. Lekarz widzi zalecenie, jego źródło i powód, a potem decyduje sam.</p>
-      <p class="lead">Gdy źródła się różnią albo brakuje danych, PediaOS mówi o tym wprost.</p>
-    </div>
-    <div>
-      <dl class="tip">
-        <div class="main"><dt>Podpowiedź</dt><dd>Możliwa obserwacja bez antybiotyku, z kontrolą po 48–72 godzinach</dd></div>
-        <div><dt>Dlaczego</dt><dd>Zosia ma ponad 2 lata, gorączka nie przekroczyła 39 °C, a z ucha nic nie wycieka.</dd></div>
-        <div class="warn"><dt>Do sprawdzenia</dt><dd>Jak silny jest ból i od kiedy trwa. Mama tego nie podała.</dd></div>
-        <div><dt>Źródło</dt><dd><a href="https://doi.org/10.1542/peds.2012-3488">Wytyczne Amerykańskiej Akademii Pediatrii, ostre zapalenie ucha środkowego, 2013</a></dd></div>
-        <div class="you"><dt>Decyzja</dt><dd>Należy do lekarza, po rozmowie z rodzicem.</dd></div>
-      </dl>
-      <p class="note">Przykład działania podpowiedzi, a nie porada medyczna.</p>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="polaczenia">
-  <div class="wrap">
-    <h2>Dane płyną w obie strony</h2>
-    <p class="lead">PediaOS nie zastępuje systemów, które już działają. Ma je łączyć. Oto połączenia, które planujemy.</p>
+    <h2>Różne choroby, te same zasady</h2>
     <table>
-      <thead><tr><th scope="col">Skąd</th><th scope="col">Co trafia do PediaOS</th><th scope="col">Co wraca</th></tr></thead>
+      <thead><tr><th scope="col">Zasada</th><th scope="col">W GlukoCare</th><th scope="col">W GenCode</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Aplikacje dla rodziców</th><td data-l="Do PediaOS">pomiary, objawy, podane leki, zdjęcia</td><td data-l="Wraca">plan po wizycie i przypomnienia</td></tr>
-        <tr><th scope="row">Termometry, glukometry i inne urządzenia</th><td data-l="Do PediaOS">odczyty z datą i godziną</td><td data-l="Wraca">odczyty opisane na tle wieku i masy dziecka</td></tr>
-        <tr><th scope="row">System gabinetowy</th><td data-l="Do PediaOS">rozpoznania, wizyty, szczepienia</td><td data-l="Wraca">podsumowanie z domu do karty pacjenta</td></tr>
-        <tr><th scope="row">Laboratoria</th><td data-l="Do PediaOS">wyniki badań</td><td data-l="Wraca">informacja, że lekarz widział wynik</td></tr>
-        <tr><th scope="row">Internetowe Konto Pacjenta</th><td data-l="Do PediaOS">e-recepty i e-skierowania dziecka</td><td data-l="Wraca">nic, tylko odczyt</td></tr>
+        <tr><th scope="row">Decyduje człowiek</th><td data-l="GlukoCare">System nie podaje dawek i nie wzywa pomocy. O leczeniu decyduje lekarz.</td><td data-l="GenCode">Znaleziona zmiana w genie to jeszcze nie rozpoznanie. Stawia je lekarz genetyk.</td></tr>
+        <tr><th scope="row">Widać, czego nie wiadomo</th><td data-l="GlukoCare">Stary odczyt jest oznaczony jako nieaktualny, a sprawa bez odpowiedzi zostaje otwarta.</td><td data-l="GenCode">Raport oddziela to, co potwierdzone w bazach, od tego, co trzeba sprawdzić.</td></tr>
+        <tr><th scope="row">Każdy widzi swoją część</th><td data-l="GlukoCare">Rodzic, szkoła, SOR i poradnia mają osobne widoki tej samej sprawy.</td><td data-l="GenCode">Lekarz widzi pełną analizę, a rodzina raport napisany dla niej.</td></tr>
       </tbody>
     </table>
   </div>
@@ -107,32 +131,32 @@
 
 <section class="band start" id="startup">
   <div class="wrap">
-    <h2>Startup, który zaczyna od pediatrii</h2>
-    <p class="lead">Małe dziecko nie opowie dokładnie, co je boli i od kiedy. Robi to za nie rodzic, często po nieprzespanej nocy. Dlatego właśnie w pediatrii wspólne dane z domu i gabinetu mogą zmienić najwięcej.</p>
+    <h2>Startup, który zaczął od dwóch chorób</h2>
+    <p class="lead">Rodzic dziecka z rzadką lub przewlekłą chorobą szybko zostaje jej domowym specjalistą. Budujemy narzędzia, które zdejmują z niego część tej pracy, choroba po chorobie.</p>
     <ol class="stages">
-      <li class="now"><span>Teraz</span><h3>Projekt</h3><p>Szkice ekranów dla rodziców i lekarzy oraz opis tego, jak działa całość.</p></li>
-      <li><span>Następnie</span><h3>Sprawdzenie</h3><p>Pediatrzy oceniają treści medyczne, a rodzice mówią, co jest niejasne.</p></li>
-      <li><span>Potem</span><h3>Pilotaż</h3><p>Pierwsza przychodnia używa działającej wersji na co dzień.</p></li>
-      <li><span>Docelowo</span><h3>Ekosystem</h3><p>Dołączają aplikacje, urządzenia i systemy medyczne.</p></li>
+      <li class="now"><span>Teraz</span><h3>Dwa systemy</h3><p>GlukoCare i GenCode można już otworzyć w wersjach testowych.</p></li>
+      <li><span>Następnie</span><h3>Wspólne wejście</h3><p>Jeden profil dziecka i jedno miejsce, z którego otwiera się oba.</p></li>
+      <li><span>Potem</span><h3>Próba z rodzinami</h3><p>Rodzice i lekarze sprawdzają, co naprawdę ułatwia im dzień.</p></li>
+      <li><span>Docelowo</span><h3>Kolejne choroby</h3><p>Dołączają nowe systemy, nasze i tworzone przez innych.</p></li>
     </ol>
     <div class="with">
       <h2>Z kim chcemy to budować</h2>
-      <div><h3>Pediatrzy i przychodnie</h3><p>Pokażcie nam, gdzie dziś giną informacje, i sprawdźcie z nami pierwszą wersję.</p></div>
-      <div><h3>Twórcy aplikacji i urządzeń</h3><p>Powiedzcie, jakie dane zbieracie i czego potrzebujecie, żeby się podłączyć.</p></div>
-      <div><h3>Inwestorzy i partnerzy</h3><p>Pomóżcie nam przejść od projektu do pilotażu w prawdziwej przychodni.</p></div>
+      <div><h3>Rodzice</h3><p>Opowiedzcie, co w chorobie Waszego dziecka zabiera najwięcej czasu i sił.</p></div>
+      <div><h3>Lekarze i organizacje pacjentów</h3><p>Wskażcie chorobę, przy której rodziny najbardziej potrzebują pomocy.</p></div>
+      <div><h3>Twórcy systemów i inwestorzy</h3><p>Dołączcie własne narzędzie albo pomóżcie nam uruchomić następne.</p></div>
     </div>
   </div>
 </section>
 
 <section class="band ask" id="pytania">
   <div class="wrap">
-    <div><h2>Pytania, które warto zadać</h2><p class="lead">PediaOS jest w budowie. Dlatego odpowiadamy także na to, czego jeszcze nie ma.</p></div>
+    <div><h2>Pytania rodziców</h2><p class="lead">PediaOS jest w budowie, więc mówimy też o tym, czego jeszcze nie ma.</p></div>
     <div>
-      <details open><summary>Czy mogę już korzystać z PediaOS?</summary><p>Jeszcze nie. Mamy szkice pierwszych ekranów dla rodziców i lekarzy. Zanim ktokolwiek z nich skorzysta, treści medyczne musi sprawdzić pediatra.</p></details>
-      <details><summary>Czy PediaOS stawia diagnozy?</summary><p>Nie. Rodzicowi podpowiada, jak pilnie potrzebny jest kontakt z lekarzem. Lekarzowi pokazuje dane i zalecenia ze źródłem. Rozpoznanie i leczenie to zawsze decyzja lekarza.</p></details>
-      <details><summary>Kto widzi dane mojego dziecka?</summary><p>Projektujemy PediaOS tak, żeby rodzic sam decydował, co i komu udostępnia. Wpis z domu trafia do gabinetu dopiero wtedy, gdy rodzic go udostępni.</p></details>
-      <details><summary>Skąd pochodzi wiedza medyczna?</summary><p>Z aktualnych wytycznych i publikacji opartych na dowodach naukowych. Przy każdej podpowiedzi ma być widoczne źródło i rok wydania.</p></details>
-      <details><summary>Czy trzeba zmienić system w przychodni?</summary><p>Nie takie jest założenie. PediaOS ma działać obok obecnego systemu gabinetowego i wymieniać z nim dane.</p></details>
+      <details open><summary>Czy mogę już z tego korzystać przy moim dziecku?</summary><p>Jeszcze nie. GlukoCare to prototyp na danych fikcyjnych, a GenCode jest wersją testową. Możesz je otworzyć i zobaczyć, jak mają działać, ale nie wpisuj tam danych dziecka.</p></details>
+      <details><summary>Czym PediaOS różni się od GlukoCare i GenCode?</summary><p>GlukoCare i GenCode zajmują się konkretnymi chorobami. PediaOS to platforma, która zbiera takie systemy w jednym miejscu i daje im wspólne podstawy.</p></details>
+      <details><summary>Choroby mojego dziecka tu nie ma. Co dalej?</summary><p>Zaczęliśmy od cukrzycy i chorób genetycznych. Następne systemy chcemy wybierać razem z rodzicami i lekarzami.</p></details>
+      <details><summary>Czy PediaOS zastępuje lekarza?</summary><p>Nie. Systemy porządkują informacje i pomagają je zrozumieć. Rozpoznanie i leczenie to zawsze decyzja lekarza.</p></details>
+      <details><summary>Kto zobaczy dane mojego dziecka?</summary><p>Projektujemy PediaOS tak, żeby decydował rodzic: co udostępnia, komu i na jak długo.</p></details>
     </div>
   </div>
 </section>
@@ -141,10 +165,9 @@
 <footer>
   <div class="wrap">
     <a class="logo" href="#tresc"><svg width="38" height="24" viewBox="0 0 38 24" aria-hidden="true"><circle class="o" cx="12" cy="12" r="10.5"/><circle cx="26" cy="12" r="12"/></svg>PediaOS</a>
-    <div><p>Jeden ekosystem dla opieki nad dzieckiem.</p><p>Ta strona opisuje projekt w budowie i nie zastępuje porady lekarza. Gdy życie dziecka jest zagrożone, dzwoń pod 112.</p></div>
+    <div><p>Systemy dla rodziców chorych dzieci, w jednym miejscu.</p><p>Ta strona opisuje projekt w budowie i nie zastępuje porady lekarza. Gdy życie dziecka jest zagrożone, dzwoń pod 112.</p></div>
   </div>
 </footer>
 <script src="scenes.js"></script>
-<script src="app.js"></script>
 </body>
 </html>

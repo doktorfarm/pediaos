@@ -55,67 +55,52 @@ a{color:var(--link)}
 }
 @media(max-width:560px){.top nav{gap:0 18px}.top nav a{font-size:16px}}
 
-/* Przebieg jednej choroby */
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:36px;border-bottom:3px solid var(--line)}
-.steps button{appearance:none;border:0;background:none;color:var(--soft);font:inherit;text-align:left;padding:12px 16px 14px 0;margin-bottom:-3px;border-bottom:3px solid transparent;cursor:pointer;min-height:44px}
-.steps b{display:block;color:inherit;font-weight:680}
-.steps span{font-size:15px}
-.steps button:hover{color:var(--ink)}
-.steps [aria-selected=true]{color:var(--ink);border-color:var(--hot)}
-.duo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);margin-top:28px;border-radius:28px;overflow:hidden}
-.side{padding:clamp(20px,3vw,40px);display:flex;flex-direction:column}
-.home{background:var(--home);color:var(--deep)}
-.clinic{background:var(--clinic);color:#fff}
-.side>p{font-weight:650;margin-bottom:16px}
-.scr{background:#fff;color:var(--deep);border-radius:16px;padding:clamp(16px,2vw,26px);flex:1;display:flex;flex-direction:column;gap:14px;min-height:392px}
-.home .scr{border-radius:26px;width:100%;max-width:370px;margin-inline:auto}
-.scr h3{font-size:24px}
-.scr small{font-size:15px;color:var(--hush);line-height:1.45}
-.scr svg{display:block;width:100%;height:auto;margin-top:auto}
-.scr svg text{font:600 14px "Atkinson Next",Verdana,sans-serif;fill:var(--deep)}
-.say{background:var(--say);border-radius:14px 14px 14px 3px;padding:10px 14px}
-.act{align-self:stretch;margin-top:auto;border-radius:10px;padding:11px 16px;background:var(--deep);color:#fff;text-align:center;font-weight:650}
-.clinic .act{background:var(--clinic);align-self:flex-start}
-.scr dl{display:grid;gap:0}
-.scr dl div{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--rule)}
-.scr dl div.on{background:var(--mist);margin-inline:-12px;padding-inline:12px;border-radius:8px;border-color:transparent}
-.scr dt{font-weight:680}
-.note{margin-top:14px;font-size:15px;color:var(--soft)}
-@media(max-width:820px){
-  .duo{grid-template-columns:minmax(0,1fr)}
-  .scr{min-height:0}
-  .steps{grid-template-columns:repeat(2,minmax(0,1fr));border:0}
-  .steps button{margin:0;border-color:var(--line)}
-}
+/* Systemy */
+.gluko{background:var(--home);color:var(--deep)}
+.gen{background:#e5defa;color:var(--deep)}
+.sys .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px clamp(32px,6vw,88px);align-items:center}
+.gen .wrap>div{order:2}
+.for{font-size:19px;font-weight:680;margin-bottom:10px}
+.gluko .for{color:#a8242f}.gen .for{color:var(--clinic)}
+.sys ul{margin-top:22px;display:grid;gap:10px}
+.sys li{position:relative;padding-left:28px}
+.sys li::before{content:"";position:absolute;left:0;top:.42em;width:13px;height:13px;border-radius:50%;background:var(--hot)}
+.gen li::before{background:var(--clinic)}
+.state{margin-top:22px;font-weight:650}
+.sys .btn{color:#fff;margin-top:20px}
+.card{background:#fff;border-radius:24px;padding:clamp(20px,2.6vw,36px);display:grid;gap:16px}
+.card h3{font-size:clamp(22px,2vw,27px)}
+.card svg{display:block;width:100%;height:auto}
+.card svg text{font:600 14px "Atkinson Next",Verdana,sans-serif;fill:var(--deep)}
+.val{font-size:20px;line-height:1}
+.val b{font-size:68px;font-weight:750;letter-spacing:-.03em}
+.val span{color:var(--hot);font-weight:680}
+.code{font-size:16px;color:var(--hush);overflow-wrap:anywhere}
+.code s{text-decoration-color:var(--hot);text-decoration-thickness:2px}
+.card dl div{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--rule)}
+.card dl div.on{background:var(--say);margin-inline:-12px;padding-inline:12px;border-radius:8px;border-color:transparent}
+.card dt{font-weight:680}
+figcaption{margin-top:12px;font-size:15px}
+.note{margin-top:18px;font-size:16px;color:var(--soft)}
+@media(max-width:860px){.sys .wrap{grid-template-columns:minmax(0,1fr)}.gen .wrap>div{order:0}}
 
 /* Dla kogo */
 .who{border-top:1px solid var(--line)}
 .who article{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:12px 40px;padding-block:32px;border-bottom:1px solid var(--line)}
 .who h3{font-size:clamp(24px,2.4vw,32px);line-height:1.1}
 .who ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 32px}
-#dla-kogo h2{margin-bottom:40px}
+.who{margin-top:40px}
 @media(max-width:820px){.who article,.who ul{grid-template-columns:minmax(0,1fr)}}
 
-/* Wiedza */
+/* Zasady */
 .know{background:var(--clinic);color:#fff}
-.know .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px clamp(32px,6vw,88px);align-items:start}
-.tip{background:#fff;color:var(--deep);border-radius:20px;overflow:hidden}
-.tip>div{padding:20px clamp(18px,2.4vw,30px);display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 24px;border-top:1px solid var(--rule)}
-.tip>div:first-child{border:0}
-.tip dt{font-weight:650;color:var(--clinic)}
-.tip .main dd{font-size:23px;line-height:1.28;font-weight:680}
-.tip .warn dt{color:var(--hot)}
-.tip .you{background:var(--home)}
-.tip .you dt{color:var(--deep)}
-.tip a{color:var(--clinic)}
-.know .note{color:#fff}
-@media(max-width:900px){.know .wrap{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:560px){.tip>div{grid-template-columns:minmax(0,1fr)}}
+.know th,.know td{border-color:rgba(255,255,255,.28)}
+.know thead th{color:#fff;border-color:#fff}
+.know tbody th{font-size:21px;line-height:1.25}
 
-/* Połączenia */
 table{width:100%;border-collapse:collapse;margin-top:36px;text-align:left}
 th,td{padding:16px 24px 16px 0;border-bottom:1px solid var(--line);vertical-align:top}
-thead th{font-weight:650;color:var(--soft);border-bottom:3px solid var(--ink)}
+thead th{font-weight:650;border-bottom:3px solid var(--ink)}
 tbody th{font-weight:680;width:28%}
 @media(max-width:680px){
   thead{position:absolute;left:-999px}
@@ -123,7 +108,7 @@ tbody th{font-weight:680;width:28%}
   th,td{display:block;border:0;padding:0}
   tbody th{width:auto;font-size:20px}
   td{margin-top:6px}
-  td::before{content:attr(data-l) ": ";color:var(--soft)}
+  td::before{content:attr(data-l) ": ";font-weight:680}
 }
 
 /* Startup */
