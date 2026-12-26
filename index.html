@@ -3,171 +3,170 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PediaOS</title>
-<meta name="claude:search" content="Strona internetowa PediaOS, platformy skupiającej systemy, które ułatwiają rodzicom życie z konkretnymi chorobami dziecka. Przedstawia GlukoCare (cukrzyca) i GenCode (choroby genetyczne), wspólne zasady, etapy startupu i pytania rodziców. Na górze kule z cząstek łączą się w jedną. Landing page w bieli, śliwce i koralu.">
-<meta name="description" content="PediaOS skupia w jednym miejscu systemy, które ułatwiają rodzicom życie z chorobą dziecka: GlukoCare (cukrzyca) i GenCode (choroby genetyczne). Projekt w budowie.">
+<title>PediaOS: systemy dla rodziców chorych dzieci</title>
+<meta name="description" content="PediaOS skupia systemy, które ułatwiają rodzicom życie z konkretną chorobą dziecka. Dziś są dwa: GlukoCare (cukrzyca) i GenCode (choroby genetyczne), oba w wersji testowej.">
+<meta name="claude:search" content="Strona internetowa PediaOS, startupu skupiającego systemy, które ułatwiają rodzicom życie z konkretnymi chorobami dziecka. Rodzic wybiera chorobę i na miejscu próbuje GlukoCare (alarm cukrzycowy przechodzi między opiekunami) albo GenCode (wynik genetyczny w wersji dla lekarza i dla rodzica). Zawiera plany, pytania rodziców i adres kontaktowy. Landing page z trzema światami z włókien.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Ccircle cx='12' cy='17' r='11' fill='%23ffb9a6'/%3E%3Ccircle cx='22' cy='17' r='11' fill='%233a2a6d' fill-opacity='.9'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
-<body>
+<body id="gora">
 <a class="skip" href="#tresc">Przejdź do treści</a>
 
-<header class="hero">
- <div class="stage">
-  <div class="wrap">
-    <div class="top">
-      <a class="logo" href="#tresc"><svg width="38" height="24" viewBox="0 0 38 24" aria-hidden="true"><circle class="o" cx="12" cy="12" r="10.5"/><circle cx="26" cy="12" r="12"/></svg>PediaOS</a>
-      <nav aria-label="Główne"><a href="#systemy">GlukoCare</a><a href="#gencode">GenCode</a><a href="#platforma">Platforma</a><a href="#startup">Startup</a><a href="#pytania">Pytania</a></nav>
-    </div>
-    <div class="intro" id="tresc">
-      <h1>Życie z chorobą dziecka może być prostsze</h1>
-      <p class="lead">PediaOS to platforma, która skupia systemy stworzone dla konkretnych chorób. Każdy z nich odciąża rodziców w czymś innym, a wszystkie mają być w jednym miejscu.</p>
-      <a class="btn" href="#systemy">Poznaj systemy</a>
-    </div>
-    <button type="button" id="pauza" hidden>Zatrzymaj animację</button>
-  </div>
-    <div id="podpisy">
-      <ul aria-label="Systemy w PediaOS">
-        <li><b>GlukoCare</b> cukrzyca</li>
-        <li><b>GenCode</b> choroby genetyczne</li>
-        <li><b>Kolejne systemy</b> dla następnych chorób</li>
-      </ul>
-    </div>
- </div>
+<!-- Znaki stanów alarmu. Kontakt = dwa koła, które się spotkały, jak w logo. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-idle" viewBox="0 0 48 48"><circle cx="24" cy="24" r="5" fill="currentColor"/></symbol>
+  <symbol id="i-waiting" viewBox="0 0 48 48"><path d="M15 31c2-2 2.500-4 2.500-8.500a6.500 6.500 0 0 1 13 0C30.500 27 31 29 33 31zM21.500 34.500a2.700 2.700 0 0 0 5 0" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-claimed" viewBox="0 0 48 48"><circle cx="24" cy="18" r="5" fill="currentColor"/><path d="M14 34c0-5.500 4.500-8.500 10-8.500S34 28.500 34 34z" fill="currentColor"/></symbol>
+  <symbol id="i-contact" viewBox="0 0 48 48"><circle cx="19.500" cy="24" r="8" fill="none" stroke="currentColor" stroke-width="2.800"/><circle cx="28.500" cy="24" r="8" fill="none" stroke="currentColor" stroke-width="2.800"/></symbol>
+  <symbol id="i-nocontact" viewBox="0 0 48 48"><circle cx="15.500" cy="24" r="5.500" fill="none" stroke="currentColor" stroke-width="2.800"/><circle cx="32.500" cy="24" r="5.500" fill="none" stroke="currentColor" stroke-width="2.800" stroke-dasharray="3.400 3.500"/></symbol>
+  <symbol id="i-missed" viewBox="0 0 48 48"><path d="M17 24h14" stroke="currentColor" stroke-width="3.200" stroke-linecap="round"/></symbol>
+  <symbol id="i-informed" viewBox="0 0 48 48"><path d="M12.500 24c3-5 7-7.500 11.500-7.500S32.500 19 35.500 24c-3 5-7 7.500-11.500 7.500S15.500 29 12.500 24z" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linejoin="round"/><circle cx="24" cy="24" r="3.400" fill="currentColor"/></symbol>
+</svg>
+
+<header class="top wrap">
+  <a class="logo" href="#gora"><svg viewBox="0 0 38 24" aria-hidden="true"><circle class="logo-a" cx="12" cy="12" r="12"/><circle class="logo-b" cx="26" cy="12" r="12"/><path class="logo-x" d="M19 2.25a12 12 0 0 1 0 19.5a12 12 0 0 1 0-19.5z"/></svg>PediaOS</a>
+  <nav aria-label="Główna nawigacja"><a href="#glukocare" class="wide">GlukoCare</a><a href="#gencode" class="wide">GenCode</a><a href="#plany" class="wide">Plany</a><a href="#pytania">Pytania</a><a href="#kontakt">Kontakt</a></nav>
 </header>
 
-<main>
-<section class="band sys gluko" id="systemy">
-  <div class="wrap">
-    <div>
-      <p class="for">Cukrzyca</p>
-      <h2>GlukoCare pilnuje, żeby alarm zawsze miał opiekuna</h2>
-      <p class="lead">Gdy dziecku w szkole spada glikemia, rodzic nie musi sam obdzwaniać wszystkich dookoła. Alarm trafia do niego i do opiekuna w szkole, a jeśli nikt nie potwierdzi, przechodzi do następnej osoby.</p>
-      <ul>
-        <li>Odczyty z czujnika i trend widać na telefonie.</li>
-        <li>Zawsze wiadomo, kto teraz zajmuje się dzieckiem.</li>
-        <li>Szkoła, karetka, SOR i poradnia pracują na jednej sprawie, a każdy widzi tylko swoją część.</li>
-      </ul>
-      <p class="state">Prototyp na danych fikcyjnych. Nie podaje dawek i nie wzywa pomocy.</p>
+<main id="tresc" tabindex="-1">
+
+<section class="hero" id="hero">
+  <div class="wrap hero-copy">
+    <h1>Życie z chorobą dziecka może być prostsze</h1>
+    <p class="lead">PediaOS skupia systemy, które odciążają rodziców w konkretnych chorobach. Dziś są dwa, oba w wersji testowej.</p>
+    <div class="chooser">
+      <h2>Na co choruje Twoje dziecko?</h2>
+      <details class="row is-gluko" name="choroba" data-id="cukrzyca">
+        <summary><i aria-hidden="true"></i><span><b>Cukrzyca</b> <small>Chcę wiedzieć, że ktoś zareaguje, gdy cukier spadnie w szkole</small></span></summary>
+        <div class="row-answer"><p>Tu ma pomóc GlukoCare. Pilnuje, żeby alarm z czujnika zawsze do kogoś trafił, a gdy ta osoba nie odpowiada, przekazuje go następnej.</p><a class="btn" href="#glukocare">Wypróbuj GlukoCare</a></div>
+      </details>
+      <details class="row is-gen" name="choroba" data-id="genetyczna">
+        <summary><i aria-hidden="true"></i><span><b>Choroba genetyczna</b> <small>Mam wynik badania DNA i go nie rozumiem</small></span></summary>
+        <div class="row-answer"><p>Tu ma pomóc GenCode. Lekarz opracowuje w nim wynik, a Ty dostajesz raport napisany zwykłym językiem.</p><a class="btn" href="#gencode">Wypróbuj GenCode</a></div>
+      </details>
+      <details class="row is-next" name="choroba" data-id="inna">
+        <summary><i aria-hidden="true"></i><span><b>Inna choroba</b> <small>Albo nie mamy jeszcze rozpoznania</small></span></summary>
+        <div class="row-answer"><p>Dla Was systemu jeszcze nie mamy. Następnej choroby nie wybraliśmy, więc napisz, co w opiece nad dzieckiem jest dla Ciebie najtrudniejsze. Z objawami i pytaniami o leczenie idź do lekarza.</p><p class="addr">Nasz adres: <a href="mailto:krzysztofgolackifarm@gumed.edu.pl?subject=Choroba%2C%20kt%C3%B3rej%20nie%20ma%20w%20PediaOS">krzysztofgolackifarm<wbr>@gumed.edu.pl</a></p></div>
+      </details>
+    </div>
+  </div>
+  <!-- Trzy światy rysuje worlds.js. Wybór choroby i wybór świata to ten sam stan: .hero[data-choice]. -->
+  <div class="stage">
+    <div class="worlds" id="swiat-wybor"><noscript><img src="img/swiaty.svg" alt="Trzy kule z włókien: GlukoCare, GenCode i kolejne systemy"></noscript></div>
+    <button type="button" class="btn-quiet pause" data-play="Włącz animację" hidden>Zatrzymaj animację</button>
+  </div>
+</section>
+
+<section class="world gluko" id="glukocare" aria-labelledby="gluko-h">
+  <div class="wrap world-grid">
+    <div class="world-head">
+      <h2 id="gluko-h" tabindex="-1"><span class="name">GlukoCare<span class="sr">:</span></span> <span class="disease">cukrzyca</span></h2>
+      <p class="lead">Gdy cukier spada, alarm czeka na konkretną osobę. Jeśli ona nie odpowiada, przechodzi do następnej, a Ty widzisz, kto się zajmuje dzieckiem.</p>
+    </div>
+    <div class="world-demo">
+      <div class="disc" aria-hidden="true"><i></i><i></i><i></i></div>
+      <h3>Sprawdź, co się stanie z alarmem</h3>
+      <p class="intro">Dziecko jest w szkole. Ty decydujesz, kto odpowiada.</p>
+      <div class="alarm" id="alarm" data-state="wait-szkola">
+        <div class="reading"><p><span aria-hidden="true"><b>58</b> <span>mg/dl<br><strong>i spada</strong></span></span><span class="sr">Glikemia 58 miligramów na decylitr, spada</span></p>
+          <svg viewBox="0 0 200 72" aria-hidden="true"><path class="low" d="M0 46H200"/><path class="curve" d="M3 20C18 10 32 8 48 11S80 21 98 20 128 27 146 37 176 54 188 58"/><circle class="halo" cx="188" cy="58" r="10"/><circle class="dot" cx="188" cy="58" r="5"/></svg></div>
+        <ol class="people" aria-label="Kto dostaje alarm">
+          <li data-person="szkola" data-row="waiting"><svg class="ava" aria-hidden="true"><use href="#i-waiting"/></svg><div><b>Opiekunka w szkole</b><span class="row-text">Alarm czeka na nią</span></div></li>
+          <li data-person="mama" data-row="idle"><svg class="ava" aria-hidden="true"><use href="#i-idle"/></svg><div><b>Mama</b><span class="row-text">Widzi alarm, jest następna</span></div></li>
+          <li data-person="dyzur" data-row="idle"><svg class="ava" aria-hidden="true"><use href="#i-idle"/></svg><div><b>Dyżur</b><span class="row-text">Dostanie alarm na końcu</span></div></li>
+        </ol>
+        <p class="status" role="status">Alarm widać w szkole i na telefonie mamy. Najpierw czeka na opiekunkę.</p>
+        <div class="acts"><button type="button" class="btn" data-act="0" hidden>Opiekunka odpowiada</button><button type="button" class="btn btn-line" data-act="1" hidden>Opiekunka nie odpowiada</button></div>
+      </div>
+      <p class="caption">Zmyślony przykład. Dyżur też jest fikcyjny. Potwierdzony kontakt nie oznacza, że dziecko dostało już pomoc.</p>
+    </div>
+    <div class="world-tail">
+      <p class="limits">To prototyp na zmyślonych danych. Nie podaje dawek i nie wzywa pomocy.</p>
       <a class="btn" href="https://doktorfarm.github.io/GlukoCare/">Otwórz GlukoCare</a>
+      <details class="more"><summary>Co widzą szkoła i lekarze</summary><p>Szkoła, karetka, SOR i poradnia pracują na jednej sprawie, ale każdy widzi tylko swoją część. Stary odczyt jest oznaczony jako nieaktualny.</p></details>
     </div>
-    <figure>
-      <div class="card">
-        <p class="val"><b>58</b> mg/dl <span>i spada</span></p>
-        <svg viewBox="0 0 420 170" role="img" aria-label="Glikemia spada z około 150 do 58 mg/dl, poniżej granicy 70.">
-          <path d="M0 122H372" stroke="var(--hot)" stroke-dasharray="4 5"/><text x="420" y="127" text-anchor="end">70</text>
-          <path d="M0 26H372" stroke="var(--rule)"/><text x="420" y="31" text-anchor="end">180</text>
-          <path d="M6 58C40 34 66 30 98 36S158 60 192 58 250 72 286 96 334 124 358 133" fill="none" stroke="var(--clinic)" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="358" cy="133" r="13" fill="var(--hot)" opacity=".22"/><circle cx="358" cy="133" r="7" fill="var(--hot)"/>
-          <text x="0" y="164">3 godziny temu</text><text x="372" y="164" text-anchor="end">teraz</text>
-        </svg>
-        <dl>
-          <div><dt>10:21</dt><dd>Alarm u mamy i u opiekunki w szkole</dd></div>
-          <div class="on"><dt>10:22</dt><dd>Opiekunka potwierdza: jestem przy dziecku</dd></div>
-          <div><dt>10:22</dt><dd>Mama i poradnia widzą, kto pomaga</dd></div>
+  </div>
+</section>
+
+<section class="world gen" id="gencode" aria-labelledby="gen-h">
+  <div class="wrap world-grid">
+    <div class="world-head">
+      <h2 id="gen-h" tabindex="-1"><span class="name">GenCode<span class="sr">:</span></span> <span class="disease">choroby genetyczne</span></h2>
+      <p class="lead">Lekarz opracowuje wynik badania DNA, a rodzina dostaje raport, który da się przeczytać bez słownika. Otwierasz go z linku od lekarza, bez zakładania konta.</p>
+    </div>
+    <div class="world-demo">
+      <div class="disc" aria-hidden="true"></div>
+      <h3>Ten sam wynik, dwa języki</h3>
+      <div class="paper" id="wynik" data-lang="lab">
+        <fieldset class="switch"><legend class="sr">Wersja wyniku</legend>
+          <label><input type="radio" name="wersja" value="lab" checked><span>Dla lekarza</span></label>
+          <label><input type="radio" name="wersja" value="rodzic"><span>Dla rodzica</span></label>
+        </fieldset>
+        <dl data-a="Dla lekarza" data-b="Dla rodzica">
+          <div style="--i:0"><dt>Co znaleziono</dt><dd class="t-lab"><span lang="zxx">NF1 c.3525_3526del p.(Arg1176SerfsTer18)</span>, heterozygota</dd><dd class="t-rodzic">W jednej z dwóch kopii genu NF1 jest zmiana, która ją wyłącza.</dd></div>
+          <div style="--i:1"><dt>Co to znaczy</dt><dd class="t-lab">Klasa 5, patogenny (PVS1, PS4_Moderate, PM2_Supporting). Utrata funkcji neurofibrominy.</dd><dd class="t-rodzic">Ten gen działa jak hamulec wzrostu komórek. Zmiana najpewniej tłumaczy objawy i wskazuje na nerwiakowłókniakowatość typu 1.</dd></div>
+          <div style="--i:2"><dt>Czy to rozpoznanie</dt><dd class="t-lab">Wariant patogenny to jedno kryterium NF1. Wymagane drugie kryterium kliniczne lub chory rodzic.</dd><dd class="t-rodzic">Jeszcze nie. Rozpoznanie stawia lekarz genetyk po badaniu.</dd></div>
+          <div style="--i:3"><dt>Co dalej</dt><dd class="t-lab">Celowane badanie wariantu u obojga rodziców: de novo czy dziedziczony.</dd><dd class="t-rodzic">Badanie krwi rodziców. Pokaże, czy zmiana jest dziedziczona, czy pojawiła się po raz pierwszy.</dd></div>
         </dl>
+        <p class="sr" role="status"></p>
       </div>
-      <figcaption>Przykład na zmyślonych danych</figcaption>
-    </figure>
-  </div>
-</section>
-
-<section class="band sys gen" id="gencode">
-  <div class="wrap">
-    <div>
-      <p class="for">Choroby genetyczne</p>
-      <h2>GenCode tłumaczy wynik badania DNA na zwykły język</h2>
-      <p class="lead">Wynik genetyczny to dla rodzica ciąg liter i cyfr. GenCode pomaga lekarzowi go zinterpretować, a rodzinie daje raport, który da się przeczytać przy kuchennym stole.</p>
-      <ul>
-        <li>Rodzic otwiera raport z linku od lekarza, bez zakładania konta.</li>
-        <li>Rodowód pokazuje, kogo jeszcze w rodzinie warto zbadać.</li>
-        <li>Karta do druku zbiera rozpoznanie, zalecenia i miejsca wsparcia.</li>
-      </ul>
-      <p class="state">Wersja testowa. Rozpoznanie stawia lekarz genetyk.</p>
+      <p class="caption">Skrót przypadku pokazowego z GenCode. To nie jest wynik Twojego dziecka.</p>
+    </div>
+    <div class="world-tail">
+      <p class="limits">To wersja testowa. Nie wpisuj w niej prawdziwych danych dziecka.</p>
       <a class="btn" href="https://doktorfarm.github.io/gencode/">Otwórz GenCode</a>
+      <details class="more"><summary>Co jeszcze jest w raporcie</summary><p>Rodowód pokazuje, kogo w rodzinie warto zbadać. Karta do druku zbiera rozpoznanie, zalecenia i miejsca wsparcia. Lekarz widzi też źródła i to, co wymaga sprawdzenia.</p></details>
     </div>
-    <figure>
-      <div class="card">
-        <p class="code"><s>NF1 c.3525_3526del p.(Arg1176SerfsTer18)</s></p>
-        <h3>W jednej z dwóch kopii genu NF1 jest zmiana, która go wyłącza</h3>
-        <p>Ten gen działa jak hamulec wzrostu komórek. Zmiana najpewniej tłumaczy objawy dziecka.</p>
-        <svg viewBox="0 0 420 190" role="img" aria-label="Rodowód: rodzice do zbadania, dziecko ze zmianą w genie, rodzeństwo badane później, jeśli zmianę ma rodzic.">
-          <g fill="none" stroke="var(--deep)" stroke-width="2.5"><path d="M154 40H266M210 40V92M120 92H300M120 92V112M300 92V112"/><rect x="118" y="22" width="36" height="36" fill="#fff"/><circle cx="284" cy="40" r="18" fill="#fff"/><circle cx="120" cy="130" r="18" fill="var(--clinic)"/><rect x="282" y="112" width="36" height="36" fill="#fff"/></g>
-          <g text-anchor="middle"><text x="136" y="46">?</text><text x="284" y="46">?</text><text x="300" y="136">?</text><text x="120" y="172">dziecko</text><text x="300" y="172">brat, jeśli zmianę</text><text x="300" y="188">ma też rodzic</text></g>
-          <text x="104" y="46" text-anchor="end">tata: zbadać</text><text x="316" y="46">mama: zbadać</text>
-        </svg>
-      </div>
-      <figcaption>Przykład na podstawie przypadku pokazowego w GenCode</figcaption>
-    </figure>
   </div>
 </section>
 
-<section class="band" id="platforma">
+<!-- Koło pełne = istnieje. Linia przerywana = planowane. -->
+<section class="plans" id="plany" aria-labelledby="plans-h">
   <div class="wrap">
-    <h2>Co dokłada do nich PediaOS</h2>
-    <p class="lead">Każda choroba wymaga czegoś innego, dlatego każda ma osobny system. PediaOS ma zadbać o to, co jest dla nich wspólne.</p>
-    <div class="who">
-      <article><h3>Rodzicom</h3><ul><li>Jedno miejsce, w którym znajdą system dla choroby swojego dziecka.</li><li>Jeden profil dziecka, także gdy chorób jest więcej niż jedna.</li><li>Jedną decyzję o tym, komu i co udostępniają.</li></ul></article>
-      <article><h3>Lekarzom</h3><ul><li>Informacje z domu w podobnym układzie, niezależnie od choroby.</li><li>Systemy, które można pokazać rodzinie już przy rozpoznaniu.</li><li>Źródła i ograniczenia opisane w każdym systemie tak samo.</li></ul></article>
-      <article><h3>Twórcom systemów</h3><ul><li>Gotowe podstawy, takie jak profil dziecka i zgody.</li><li>Wspólne zasady bezpieczeństwa i prostego języka.</li><li>Drogę do rodzin, którym ich system naprawdę jest potrzebny.</li></ul></article>
-    </div>
-    <p class="note">To plan. Dziś GlukoCare i GenCode działają osobno.</p>
-  </div>
-</section>
-
-<section class="band know" id="zasady">
-  <div class="wrap">
-    <h2>Różne choroby, te same zasady</h2>
-    <table>
-      <thead><tr><th scope="col">Zasada</th><th scope="col">W GlukoCare</th><th scope="col">W GenCode</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Decyduje człowiek</th><td data-l="GlukoCare">System nie podaje dawek i nie wzywa pomocy. O leczeniu decyduje lekarz.</td><td data-l="GenCode">Znaleziona zmiana w genie to jeszcze nie rozpoznanie. Stawia je lekarz genetyk.</td></tr>
-        <tr><th scope="row">Widać, czego nie wiadomo</th><td data-l="GlukoCare">Stary odczyt jest oznaczony jako nieaktualny, a sprawa bez odpowiedzi zostaje otwarta.</td><td data-l="GenCode">Raport oddziela to, co potwierdzone w bazach, od tego, co trzeba sprawdzić.</td></tr>
-        <tr><th scope="row">Każdy widzi swoją część</th><td data-l="GlukoCare">Rodzic, szkoła, SOR i poradnia mają osobne widoki tej samej sprawy.</td><td data-l="GenCode">Lekarz widzi pełną analizę, a rodzina raport napisany dla niej.</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<section class="band start" id="startup">
-  <div class="wrap">
-    <h2>Startup, który zaczął od dwóch chorób</h2>
-    <p class="lead">Rodzic dziecka z rzadką lub przewlekłą chorobą szybko zostaje jej domowym specjalistą. Budujemy narzędzia, które zdejmują z niego część tej pracy, choroba po chorobie.</p>
+    <div class="plans-head"><div><h2 id="plans-h">Dwa systemy dziś, jedno miejsce w planach</h2><p class="lead">PediaOS to startup na początku drogi. Każda choroba wymaga innego systemu, ale rodzic nie powinien za każdym razem zaczynać od zera.</p></div>
+      <!-- Przewijanie zbiera światy w jeden: to obietnica planu, nie stan na dziś. -->
+      <div class="plans-stage"><div class="worlds" id="swiat-plany" aria-hidden="true" inert></div><button type="button" class="btn-quiet pause" data-play="Włącz animację" hidden>Zatrzymaj animację</button></div></div>
     <ol class="stages">
-      <li class="now"><span>Teraz</span><h3>Dwa systemy</h3><p>GlukoCare i GenCode można już otworzyć w wersjach testowych.</p></li>
-      <li><span>Następnie</span><h3>Wspólne wejście</h3><p>Jeden profil dziecka i jedno miejsce, z którego otwiera się oba.</p></li>
-      <li><span>Potem</span><h3>Próba z rodzinami</h3><p>Rodzice i lekarze sprawdzają, co naprawdę ułatwia im dzień.</p></li>
-      <li><span>Docelowo</span><h3>Kolejne choroby</h3><p>Dołączają nowe systemy, nasze i tworzone przez innych.</p></li>
+      <li class="now"><svg viewBox="0 0 196 120" aria-hidden="true"><circle class="fg" cx="48" cy="74" r="44"/><circle class="fv" cx="150" cy="74" r="44"/></svg><div><b>Dziś</b><p>GlukoCare i GenCode działają osobno, w wersjach testowych.</p></div></li>
+      <li class="planned"><svg viewBox="0 0 196 120" aria-hidden="true"><circle class="dg" cx="66" cy="74" r="44"/><circle class="dv" cx="118" cy="74" r="44"/><path class="dx" d="M92 38.5a44 44 0 0 1 0 71a44 44 0 0 1 0-71z"/></svg><div><b>Najpierw</b><p>Wspólne wejście: jeden profil dziecka i jedna decyzja, komu i co udostępniasz.</p></div></li>
+      <li class="planned"><svg viewBox="0 0 196 120" aria-hidden="true"><circle class="dg" cx="76" cy="74" r="34"/><circle class="dv" cx="114" cy="74" r="34"/><g class="ppl"><circle cx="24" cy="74" r="6"/><circle cx="46" cy="28" r="6"/><circle cx="95" cy="12" r="6"/><circle cx="144" cy="28" r="6"/><circle cx="166" cy="74" r="6"/></g></svg><div><b>Potem</b><p>Próba z rodzicami i lekarzami, którzy powiedzą, co naprawdę ułatwia im dzień.</p></div></li>
+      <li class="planned"><svg viewBox="0 0 196 120" aria-hidden="true"><circle class="dg" cx="46" cy="80" r="37"/><circle class="dv" cx="94" cy="80" r="37"/><circle class="dt" cx="70" cy="40" r="37"/><circle class="dt" cx="142" cy="62" r="37"/></svg><div><b>Później</b><p>Systemy dla kolejnych chorób, nasze i tworzone przez innych.</p></div></li>
     </ol>
-    <div class="with">
-      <h2>Z kim chcemy to budować</h2>
-      <div><h3>Rodzice</h3><p>Opowiedzcie, co w chorobie Waszego dziecka zabiera najwięcej czasu i sił.</p></div>
-      <div><h3>Lekarze i organizacje pacjentów</h3><p>Wskażcie chorobę, przy której rodziny najbardziej potrzebują pomocy.</p></div>
-      <div><h3>Twórcy systemów i inwestorzy</h3><p>Dołączcie własne narzędzie albo pomóżcie nam uruchomić następne.</p></div>
+    <p class="note">Poza pierwszym punktem to plany. Nie podajemy dat, bo ich jeszcze nie znamy.</p>
+  </div>
+</section>
+
+<section class="faq" id="pytania" aria-labelledby="faq-h">
+  <div class="wrap faq-grid">
+    <h2 id="faq-h">Pytania rodziców</h2>
+    <div class="faq-list">
+      <details open><summary>Czy mogę już z tego korzystać przy moim dziecku?</summary><p>Jeszcze nie. Możesz otworzyć oba systemy i zobaczyć, jak mają działać, ale nie wpisuj tam danych dziecka i nie opieraj na nich decyzji o leczeniu.</p></details>
+      <details><summary>Czy PediaOS zastępuje lekarza?</summary><p>Nie. Systemy porządkują informacje i pomagają je zrozumieć. O rozpoznaniu i leczeniu decyduje lekarz.</p></details>
+      <details><summary>Kto zobaczy dane mojego dziecka?</summary><p>Systemy testowe nie są przeznaczone na prawdziwe dane, więc ich tam nie wpisuj. We wspólnym profilu to rodzic ma decydować, co udostępnia, komu i na jak długo.</p></details>
+      <details><summary>Dziecko ma więcej niż jedną chorobę. Co wtedy?</summary><p>Dziś każdy system otwiera się osobno. Jeden profil dziecka dla kilku chorób jest w planach.</p></details>
     </div>
   </div>
 </section>
 
-<section class="band ask" id="pytania">
+<section class="contact" id="kontakt" aria-labelledby="kontakt-h">
   <div class="wrap">
-    <div><h2>Pytania rodziców</h2><p class="lead">PediaOS jest w budowie, więc mówimy też o tym, czego jeszcze nie ma.</p></div>
-    <div>
-      <details open><summary>Czy mogę już z tego korzystać przy moim dziecku?</summary><p>Jeszcze nie. GlukoCare to prototyp na danych fikcyjnych, a GenCode jest wersją testową. Możesz je otworzyć i zobaczyć, jak mają działać, ale nie wpisuj tam danych dziecka.</p></details>
-      <details><summary>Czym PediaOS różni się od GlukoCare i GenCode?</summary><p>GlukoCare i GenCode zajmują się konkretnymi chorobami. PediaOS to platforma, która zbiera takie systemy w jednym miejscu i daje im wspólne podstawy.</p></details>
-      <details><summary>Choroby mojego dziecka tu nie ma. Co dalej?</summary><p>Zaczęliśmy od cukrzycy i chorób genetycznych. Następne systemy chcemy wybierać razem z rodzicami i lekarzami.</p></details>
-      <details><summary>Czy PediaOS zastępuje lekarza?</summary><p>Nie. Systemy porządkują informacje i pomagają je zrozumieć. Rozpoznanie i leczenie to zawsze decyzja lekarza.</p></details>
-      <details><summary>Kto zobaczy dane mojego dziecka?</summary><p>Projektujemy PediaOS tak, żeby decydował rodzic: co udostępnia, komu i na jak długo.</p></details>
-    </div>
+    <h2 id="kontakt-h">Napisz do nas</h2>
+    <p class="lead">Rodzicu, napisz, co w chorobie dziecka zabiera Ci najwięcej czasu i sił. Lekarzu, wskaż chorobę, przy której rodziny najbardziej potrzebują wsparcia. Jeśli tworzysz podobny system albo chcesz zainwestować, też czekamy na wiadomość.</p>
+    <a class="mail" href="mailto:krzysztofgolackifarm@gumed.edu.pl?subject=PediaOS">krzysztofgolackifarm<wbr>@gumed.edu.pl</a>
+    <div class="copy"><button type="button" class="btn" id="kopiuj" data-done="Skopiowano" data-error="Nie udało się. Zaznacz adres i skopiuj go ręcznie." hidden>Kopiuj adres</button><span role="status"></span></div>
+    <p class="note">Nie wysyłaj wyników badań, nazwiska ani numeru PESEL dziecka.</p>
   </div>
 </section>
 </main>
 
-<footer>
+<footer class="foot">
   <div class="wrap">
-    <a class="logo" href="#tresc"><svg width="38" height="24" viewBox="0 0 38 24" aria-hidden="true"><circle class="o" cx="12" cy="12" r="10.5"/><circle cx="26" cy="12" r="12"/></svg>PediaOS</a>
-    <div><p>Systemy dla rodziców chorych dzieci, w jednym miejscu.</p><p>Ta strona opisuje projekt w budowie i nie zastępuje porady lekarza. Gdy życie dziecka jest zagrożone, dzwoń pod 112.</p></div>
+    <a class="logo" href="#gora"><svg viewBox="0 0 38 24" aria-hidden="true"><circle class="logo-a" cx="12" cy="12" r="12"/><circle class="logo-b" cx="26" cy="12" r="12"/><path class="logo-x" d="M19 2.25a12 12 0 0 1 0 19.5a12 12 0 0 1 0-19.5z"/></svg>PediaOS</a>
+    <p>Ta strona opisuje projekt w budowie i nie zastępuje porady lekarza. Gdy życie dziecka jest zagrożone, dzwoń pod <a href="tel:112">112</a>.</p>
   </div>
 </footer>
-<script src="scenes.js"></script>
+<script src="worlds.js"></script>
+<script src="strona.js"></script>
 </body>
 </html>

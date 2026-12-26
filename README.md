@@ -1,12 +1,17 @@
-# PediaOS
+# PediaOS: strona
 
-Strona internetowa PediaOS: platformy, która skupia systemy ułatwiające rodzicom życie z konkretnymi chorobami dziecka, takie jak [GlukoCare](https://doktorfarm.github.io/GlukoCare/) (cukrzyca) i [GenCode](https://doktorfarm.github.io/gencode/) (choroby genetyczne).
+Publiczna strona PediaOS, platformy skupiającej systemy, które ułatwiają rodzicom życie z konkretną chorobą dziecka (dziś GlukoCare i GenCode).
 
-Strona jest statyczna i nie wymaga budowania. Aby ją zobaczyć, otwórz `index.html` w przeglądarce.
+Statyczne pliki bez budowania i bez zewnętrznych zapytań. Wystarczy otworzyć `index.html`.
 
-- `index.html`: treść
-- `styles.css`: wygląd (biel, śliwka i koral)
-- `scenes.js`: animacja pierwszego ekranu, trzy kule łączące się w jedną (WebGL, nieruchoma przy ograniczonym ruchu)
-- `fonts/`: Atkinson Hyperlegible Next, licencja OFL
+- `index.html`: treść, czytelna także bez JavaScriptu
+- `styles.css`: wygląd, kolory i odstępy na początku pliku, motyw jasny i ciemny
+- `strona.js`: wybór choroby, pokaz alarmu, wynik w dwóch językach, kopiowanie adresu
+- `worlds.js`: trzy światy z włókien (WebGL, bez niego nieruchomy rysunek SVG)
+- `img/swiaty.svg`: obraz światów, gdy JavaScript jest wyłączony
+- `scenes.js`: poprzednia animacja, nieużywana, do usunięcia
 
-Osoby i dane w przykładach są zmyślone. Treści medyczne wymagają sprawdzenia przez pediatrę.
+Pełny kształt oznacza coś, co istnieje, a linia przerywana coś, co jest planowane.
+Pokazy używają zmyślonych danych. Teksty medyczne nie zastępują porady lekarza.
+
+Czcionka: Atkinson Hyperlegible Next (licencja OFL, `fonts/OFL.txt`).
