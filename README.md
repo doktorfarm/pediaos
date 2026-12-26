@@ -9,7 +9,7 @@ Statyczne pliki bez budowania i bez zewnętrznych zapytań. Wystarczy otworzyć 
 - `strona.js`: wybór choroby, pokaz alarmu, wynik w dwóch językach, kopiowanie adresu
 - `worlds.js`: trzy światy z włókien (WebGL, bez niego nieruchomy rysunek SVG)
 - `img/swiaty.svg`: obraz światów, gdy JavaScript jest wyłączony
-- `scenes.js`: poprzednia animacja, nieużywana, do usunięcia
+- `scenes.js`, `demo.js`, `img/world-*.svg`: pliki robocze, nieużywane przez stronę, do usunięcia
 
 Pełny kształt oznacza coś, co istnieje, a linia przerywana coś, co jest planowane.
 Pokazy używają zmyślonych danych. Teksty medyczne nie zastępują porady lekarza.
