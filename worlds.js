@@ -328,7 +328,7 @@ a*=vCol.a;gl_FragColor=vec4(vCol.rgb*a,a);}`;
       const worlds = L.home.map((h, k) => {
         const s = S.sel[k].x, away = k === chosen ? 0 : any, hot = clamp(S.hot[k].x);
         const corner = k === chosen ? h : { x: W * (k === 0 || (k === 2 && chosen === 0) ? (L.bare ? .11 : .14) : L.bare ? .89 : .86), y: H * (L.bare ? .66 : .8), r: L.r * (L.bare ? .56 : .42) };
-        const big = { x: W / 2, y: H * (L.bare ? .5 : .42), r: Math.min(W * (L.bare ? .25 : .36), H * (L.bare ? (k === 1 ? .39 : .5) : k === 1 ? .3 : .34)) };
+        const big = { x: W / 2, y: H * (L.bare ? .5 : .42), r: Math.min(W * (L.bare ? .225 : k === 2 ? .3 : .36), H * (L.bare ? [.4, .4, .43][k] : [.34, .3, .28][k])) };
         const go = k === chosen ? s : away, to = k === chosen ? big : corner;
         return { x: mix(h.x, to.x, go), y: mix(h.y, to.y, go), r: mix(h.r, to.r, go) * (1 + .05 * hot * (1 - go)), open: clamp(k === chosen ? s : 0), hot,
           see: mix(1, .62, clamp(away)) * (1 - .5 * focus * (1 - hot) * (1 - any)) };

@@ -74,19 +74,22 @@ const T={
 };
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 
+// Starsze przeglądarki bez light-dark() dostają tylko jasny motyw
+if(!CSS.supports('color','light-dark(red,red)'))document.documentElement.dataset.theme='light';
+
 // Światy: na górze pokazują wybór choroby, w planach zbierają się w jeden wraz z przewijaniem
 const WORLD={cukrzyca:'gluko',genetyczna:'gen',inna:'next'};
 const pauses=$$('.pause'),scenes=[],still=matchMedia('(prefers-reduced-motion: reduce)');let paused=false;
-const pauseText=pauses[0].textContent;
-const showPause=()=>pauses.forEach((b,i)=>{b.hidden=!scenes[i]||scenes[i].still;b.textContent=paused?b.dataset.play:pauseText});
+const pauseText=$('span',pauses[0]).textContent;
+const showPause=()=>pauses.forEach((b,i)=>{b.hidden=!scenes[i]||scenes[i].still;b.classList.toggle('is-paused',paused);$('span',b).textContent=paused?b.dataset.play:pauseText});
 pauses.forEach(b=>b.addEventListener('click',()=>{paused=!paused;scenes.forEach(s=>paused?s.pause():s.resume());showPause()}));
 const first=scenes[0]=window.Worlds?.create($('#swiat-wybor'),{onSelect(id){
   const all=$$('.row'),row=all.find(r=>WORLD[r.dataset.id]===id);
-  if(row){row.open=true;row.scrollIntoView({block:'nearest'})}else all.forEach(r=>r.open=false);
+  if(row){row.open=true}else all.forEach(r=>r.open=false);
 }});
 if(window.Worlds){const box=$('#swiat-plany');let near=false,wait=0;
  const move=()=>{wait=0;const r=box.getBoundingClientRect(),h=innerHeight,mid=r.top+r.height/2;
-  scenes[1].gather(Math.min(1,Math.max(0,(h*.72-mid)/(h*.36))))};
+  scenes[1].gather(Math.min(1,Math.max(0,(h*.76-mid)/(h*.28))))};
  const ask=()=>{if(near&&!wait)wait=requestAnimationFrame(move)};
  new IntersectionObserver(([e])=>{near=e.isIntersecting;
   if(near&&!scenes[1]){scenes[1]=Worlds.create(box);if(paused)scenes[1].pause();showPause()}
@@ -102,8 +105,9 @@ rows.forEach(d=>d.addEventListener('toggle',()=>{
   const on=rows.find(r=>r.open);
   if(on)hero.dataset.choice=on.dataset.id;else delete hero.dataset.choice;
   first?.select(on?WORLD[on.dataset.id]:null);
+  if(d.open)d.scrollIntoView({block:'nearest'});   // na niskim ekranie odpowiedź nie może zostać pod krawędzią
 }));
-$$('.row-answer .btn').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();history.pushState(null,'',a.hash);$(a.hash).scrollIntoView();$(a.hash+' h2').focus({preventScroll:true})}));
+$$('.row-answer .btn').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();try{history.pushState(null,'',a.hash)}catch{}$(a.hash).scrollIntoView();$(a.hash+' h2').focus({preventScroll:true})}));
 
 // Alarm
 {const box=$('#alarm'),order=['szkola','mama','dyzur'],btn=$$('.acts button',box);let state='wait-szkola',out={};

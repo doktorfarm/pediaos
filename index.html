@@ -54,7 +54,7 @@
   <!-- Trzy światy rysuje worlds.js. Wybór choroby i wybór świata to ten sam stan: .hero[data-choice]. -->
   <div class="stage">
     <div class="worlds" id="swiat-wybor"><noscript><img src="img/swiaty.svg" alt="Trzy kule z włókien: GlukoCare, GenCode i kolejne systemy"></noscript></div>
-    <button type="button" class="btn-quiet pause" data-play="Włącz animację" hidden>Zatrzymaj animację</button>
+    <button type="button" class="btn-quiet pause" data-play="Włącz animację" hidden><i aria-hidden="true"></i><span>Zatrzymaj animację</span></button>
   </div>
 </section>
 
@@ -67,7 +67,7 @@
     <div class="world-demo">
       <div class="disc" aria-hidden="true"><i></i><i></i><i></i></div>
       <h3>Sprawdź, co się stanie z alarmem</h3>
-      <p class="intro">Dziecko jest w szkole. Ty decydujesz, kto odpowiada.</p>
+      <p class="intro">Dziecko jest w szkole. Ty decydujesz, kto odpowiada.</p>
       <div class="alarm" id="alarm" data-state="wait-szkola">
         <div class="reading"><p><span aria-hidden="true"><b>58</b> <span>mg/dl<br><strong>i spada</strong></span></span><span class="sr">Glikemia 58 miligramów na decylitr, spada</span></p>
           <svg viewBox="0 0 200 72" aria-hidden="true"><path class="low" d="M0 46H200"/><path class="curve" d="M3 20C18 10 32 8 48 11S80 21 98 20 128 27 146 37 176 54 188 58"/><circle class="halo" cx="188" cy="58" r="10"/><circle class="dot" cx="188" cy="58" r="5"/></svg></div>
@@ -104,7 +104,7 @@
           <label><input type="radio" name="wersja" value="rodzic"><span>Dla rodzica</span></label>
         </fieldset>
         <dl data-a="Dla lekarza" data-b="Dla rodzica">
-          <div style="--i:0"><dt>Co znaleziono</dt><dd class="t-lab"><span lang="zxx">NF1 c.3525_3526del p.(Arg1176SerfsTer18)</span>, heterozygota</dd><dd class="t-rodzic">W jednej z dwóch kopii genu NF1 jest zmiana, która ją wyłącza.</dd></div>
+          <div style="--i:0"><dt>Co znaleziono</dt><dd class="t-lab"><span lang="zxx">NF1 c.3525_3526del <span class="nw">p.(Arg1176SerfsTer18)</span></span>, heterozygota</dd><dd class="t-rodzic">W jednej z dwóch kopii genu NF1 jest zmiana, która ją wyłącza.</dd></div>
           <div style="--i:1"><dt>Co to znaczy</dt><dd class="t-lab">Klasa 5, patogenny (PVS1, PS4_Moderate, PM2_Supporting). Utrata funkcji neurofibrominy.</dd><dd class="t-rodzic">Ten gen działa jak hamulec wzrostu komórek. Zmiana najpewniej tłumaczy objawy i wskazuje na nerwiakowłókniakowatość typu 1.</dd></div>
           <div style="--i:2"><dt>Czy to rozpoznanie</dt><dd class="t-lab">Wariant patogenny to jedno kryterium NF1. Wymagane drugie kryterium kliniczne lub chory rodzic.</dd><dd class="t-rodzic">Jeszcze nie. Rozpoznanie stawia lekarz genetyk po badaniu.</dd></div>
           <div style="--i:3"><dt>Co dalej</dt><dd class="t-lab">Celowane badanie wariantu u obojga rodziców: de novo czy dziedziczony.</dd><dd class="t-rodzic">Badanie krwi rodziców. Pokaże, czy zmiana jest dziedziczona, czy pojawiła się po raz pierwszy.</dd></div>
@@ -126,7 +126,7 @@
   <div class="wrap">
     <div class="plans-head"><div><h2 id="plans-h">Dwa systemy dziś, jedno miejsce w planach</h2><p class="lead">PediaOS to startup na początku drogi. Każda choroba wymaga innego systemu, ale rodzic nie powinien za każdym razem zaczynać od zera.</p></div>
       <!-- Przewijanie zbiera światy w jeden: to obietnica planu, nie stan na dziś. -->
-      <div class="plans-stage"><div class="worlds" id="swiat-plany" aria-hidden="true" inert></div><button type="button" class="btn-quiet pause" data-play="Włącz animację" hidden>Zatrzymaj animację</button></div></div>
+      <div class="plans-stage"><div class="worlds" id="swiat-plany" aria-hidden="true" inert></div><button type="button" class="btn-quiet pause" data-play="Włącz animację" hidden><i aria-hidden="true"></i><span>Zatrzymaj animację</span></button></div></div>
     <ol class="stages">
       <li class="now"><svg viewBox="0 0 196 120" aria-hidden="true"><circle class="fg" cx="48" cy="74" r="44"/><circle class="fv" cx="150" cy="74" r="44"/></svg><div><b>Dziś</b><p>GlukoCare i GenCode działają osobno, w wersjach testowych.</p></div></li>
       <li class="planned"><svg viewBox="0 0 196 120" aria-hidden="true"><circle class="dg" cx="66" cy="74" r="44"/><circle class="dv" cx="118" cy="74" r="44"/><path class="dx" d="M92 38.5a44 44 0 0 1 0 71a44 44 0 0 1 0-71z"/></svg><div><b>Najpierw</b><p>Wspólne wejście: jeden profil dziecka i jedna decyzja, komu i co udostępniasz.</p></div></li>
